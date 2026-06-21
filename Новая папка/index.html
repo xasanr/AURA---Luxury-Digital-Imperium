@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA - Luxury Digital Imperium</title>
+    <style>
+        /* CSS ANIMATSIYALAR VA PREMIUM DIZAYN */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            transition: background 0.5s, color 0.5s;
+        }
+
+        body {
+            background-color: #060606;
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Orqa fondagi harakatlanuvchi oltin zarrachalar va nurlar */
+        .glow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.04) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.04) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Pulsatsiya qiluvchi chiziqlar animatsiyasi */
+        @keyframes pulseGlow {
+            0% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+            100% { opacity: 0.3; transform: scale(1); }
+        }
+
+        /* Navigatsiya */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+            background: rgba(6, 6, 6, 0.85);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #d4af37;
+            text-shadow: 0 0 15px rgba(212,175,55,0.4);
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+
+        /* Til tanlash paneli */
+        .lang-selector {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: #d4af37;
+            padding: 8px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .lang-selector option {
+            background: #060606;
+            color: #ffffff;
+        }
+
+        /* Matn paydo bo'lish animatsiyasi */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Bo'limi */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+ .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ffffff 20%, #d4af37 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #aaaaaa;
+            max-width: 700px;
+            margin-bottom: 45px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            animation: fadeInUp 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Animatsiyali Premium Tugma */
+        .premium-btn {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 18px 45px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .premium-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .premium-btn:hover::before {
+            left: 100%;
+        }
+
+        .premium-btn:hover {
+            background: #d4af37;
+            color: #060606;
+            box-shadow: 0 0 35px rgba(212,175,55,0.5);
+            transform: scale(1.05);
+        }
+
+        /* Xizmatlar Bo'limi */
+        .services {
+            padding: 120px 8%;
+            background: #030303;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 80px;
+            font-weight: 400;
+        }
+
+        .section-title span {
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212,175,55,0.2);
+        }
+
+        /* Kartochkalar to'plami */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        /* Scroll animatsiyasi uchun tayyor holat */
+        .card {
+            background: rgba(10, 10, 10, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            padding: 50px 35px;
+            cursor: pointer;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Faollashgan (ko'ringan) kartochkalar */
+        .card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.02);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+        }
+
+        .card .icon {
+            font-size: 32px;
+            color: #d4af37;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .card p {
+            color: #888888;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #555555;
+            border-top: 1px solid rgba(255, 255, 255, 0.01);
+            background: #030303;
+        }
+ /* Mobil qurilmalar uchun moslashtirish */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; letter-spacing: 4px; }
+            header { padding: 20px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <!-- Navigatsiya va Til Tanlagich -->
+    <header>
+        <div class="logo">AURA</div>
+        <div>
+            <select class="lang-selector" id="langSelect" onchange="changeLanguage()">
+                <option value="uz">UZB</option>
+                <option value="en">ENG</option>
+                <option value="ru">RUS</option>
+                <option value="de">DEU</option>
+                <option value="fr">FRA</option>
+                <option value="es">ESP</option>
+                <option value="tr">TUR</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Asosiy Banner -->
+    <section class="hero">
+        <h1 id="heroTitle">Eksklyuziv Sifat</h1>
+        <p id="heroDesc">Biz faqatgina veb-sayt yaratmaymiz. Biz sizning biznesingiz uchun internet olamida qimmatbaho va unutilmas raqamli imperiya barpo etamiz.</p>
+        <button class="premium-btn" id="heroBtn" onclick="triggerAlert()">Konsultatsiya</button>
+    </section>
+
+    <!-- Xizmatlar bo'limi -->
+    <section class="services">
+        <h2 class="section-title" id="secTitle">Bizning <span>Xizmatlar</span></h2>
+        <div class="grid">
+            
+            <div class="card" onclick="cardClick(1)">
+                <div class="icon">✦</div>
+                <h3 id="c1Title">Premium Dizayn</h3>
+                <p id="c1Desc">Minimalizm va hashamat uyg'unligi. Har bir pikselga alohida san'at asari kabi e'tibor qaratiladi.</p>
+            </div>
+
+            <div class="card" onclick="cardClick(2)">
+                <div class="icon">✧</div>
+                <h3 id="c2Title">Mukammal Kod</h3>
+                <p id="c2Desc">Maksimal tezlik va xavfsizlik. Saytingiz har qanday yuqori yuklamada ham soniyalarda yuklanadi.</p>
+            </div>
+
+            <div class="card" onclick="cardClick(3)">
+                <div class="icon">♛</div>
+                <h3 id="c3Title">Eksklyuziv Brend</h3>
+                <p id="c3Desc">Sizni bozordagi raqobatchilardan ajratib turadigan yagona va takrorlanmas raqamli uslub.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footerText">
+        &copy; 2026 AURA PREMIUM DIGITAL AGENCY. BARCHA HUQUQLAR HIMOAYALANGAN.
+    </footer>
+
+    <!-- INTERAKTIV JAVASCRIPT (7 TILLI TIZIM VA ANIMATSIYALAR) -->
+    <script>
+        // 1. 7 ta tilning Ma'lumotlar Bazasi (Universal ES5 formatida)
+        var dictionary = {
+            uz: {
+                title: "Eksklyuziv Sifat",
+                desc: "Biz faqatgina veb-sayt yaratmaymiz. Biz sizning biznesingiz uchun internet olamida qimmatbaho va unutilmas raqamli imperiya barpo etamiz.",
+                btn: "Konsultatsiya",
+                secTitle: "Bizning Xizmatlar",
+                c1T: "Premium Dizayn", c1D: "Minimalizm va hashamat uyg'unligi. Har bir pikselga alohida san'at asari kabi e'tibor qaratiladi.",
+                c2T: "Mukammal Kod", c2D: "Maksimal tezlik va xavfsizlik. Saytingiz har qanday yuqori yuklamada ham soniyalarda yuklanadi.",
+                c3T: "Eksklyuziv Brend", c3D: "Sizni bozordagi raqobatchilardan ajratib turadigan yagona va takrorlanmas raqamli uslub.",
+                foot: "© 2026 AURA PREMIUM DIGITAL AGENCY. BARCHA HUQUQLAR HIMOAYALANGAN.",
+                alertM: "Siz eng oliy darajadagi xizmatni tanladingiz. Tez orada guruhimiz siz bilan bog'lanadi."
+            },
+            en: {
+                title: "Exclusive Quality",
+                desc: "We don't just build websites. We construct a luxurious and unforgettable digital empire for your premium business.",
+ btn: "Consultation",
+                secTitle: "Our Services",
+                c1T: "Premium Design", c1D: "A blend of luxury and minimalism. Every single pixel is crafted like a masterpiece.",
+                c2T: "Flawless Code", c2D: "Maximum speed and elite security. Your platform loads instantly under any global load.",
+                c3T: "Exclusive Branding", c3D: "A unique digital identity that sets you completely apart from any market competition.",
+                foot: "© 2026 AURA PREMIUM DIGITAL AGENCY. ALL RIGHTS RESERVED.",
+                alertM: "You have selected the highest tier service. Our elite team will contact you shortly."
+            },
+            ru: {
+                title: "Эксклюзивное Качество",
+                desc: "Мы не просто создаем сайты. Мы возводим роскошную и незабываемую цифровую империю для вашего бизнеса.",
+                btn: "Консультация",
+                secTitle: "Наши Услуги",
+                c1T: "Премиум Дизайн", c1D: "Сочетание минимализма и роскоши. Каждому пикселю уделяется внимание как произведению искусства.",
+                c2T: "Идеальный Код", c2D: "Максимальная скорость и безопасность. Ваш сайт загружается за доли секунды.",
+                c3T: "Эксклюзивный Брендинг", c3D: "Уникальный стиль, который мгновенно выделит вас среди любых конкурентов.",
+                foot: "© 2026 AURA PREMIUM DIGITAL AGENCY. ВСЕ ПРАВА ЗАЩИЩЕНЫ.",
+                alertM: "Вы выбрали услугу высшего класса. Наша команда свяжется с вами в ближайшее время."
+            },
+            de: {
+                title: "Exklusive Qualität",
+                desc: "Wir bauen nicht nur Websites. Wir erschaffen ein luxuriöses und unvergessliches digitales Imperium für Ihr Unternehmen.",
+                btn: "Beratung",
+                secTitle: "Unsere Dienstleistungen",
+                c1T: "Premium Design", c1D: "Eine Symbiose aus Luxus und Minimalismus. Jedes Pixel wird wie ein Kunstwerk behandelt.",
+                c2T: "Perfekter Code", c2D: "Maximale Geschwindigkeit und Sicherheit. Ihre Website lädt unter jeder Last in Sekundenschnelle.",
+                c3T: "Exklusives Branding", c3D: "Einzigartiger digitaler Stil, der Sie absolut von der Konkurrenz abhebt.",
+                foot: "© 2026 AURA PREMIUM DIGITAL AGENCY. ALLE RECHTE VORBEHALTEN.",
+                alertM: "Sie haben den erstklassigen Service gewählt. Unser Team wird sich in Kürze mit Ihnen in Verbindung setzen."
+            },
+            fr: {
+                title: "Qualité Exclusive",
+                desc: "Nous ne créons pas seulement des sites web. Nous construisons un empire numérique luxueux et inoubliable pour votre entreprise.",
+                btn: "Consultation",
+                secTitle: "Nos Services",
+                c1T: "Design Premium", c1D: "Fusion de minimalisme et de luxe. Chaque pixel est traité comme une œuvre d'art unique.",
+                c2T: "Code Impeccable", c2D: "Vitesse maximale et sécurité absolue. Votre site se charge en une fraction de seconde.",
+                c3T: "Branding Exclusif", c3D: "Un style unique qui vous démarque instantanément de toute concurrence sur le marché.",
+                foot: "© 2026 AURA PREMIUM DIGITAL AGENCY. TOUS DROITS RÉSERVÉS.",
+                alertM: "Vous avez choisi le service d'élite. Notre équipe vous contactera très prochainement."
+            },
+            es: {
+                title: "Calidad Exclusiva",
+                desc: "No solo creamos sitios web. Construimos un imperio digital lujoso e inolvidable para su negocio de primer nivel.",
+                btn: "Consultoría",
+                secTitle: "Nuestros Servicios",
+                c1T: "Diseño Premium", c1D: "Armonía entre minimalismo y lujo. Cada píxel es atendido como una obra de arte individual.",
+ c2T: "Código Perfecto", c2D: "Máxima velocidad y seguridad de élite. Su sitio se carga en cuestión de milisegundos.",
+                c3T: "Branding Exclusivo", c3D: "Un estilo único e inigualable que lo separa completamente de sus competidores.",
+                foot: "© 2026 AURA PREMIUM DIGITAL AGENCY. TODOS LOS DERECHOS RESERVADOS.",
+                alertM: "Ha seleccionado el servicio de nivel superior. Nuestro equipo se comunicará con usted pronto."
+            },
+            tr: {
+                title: "Seçkin Kalite",
+                desc: "Biz sadece web sitesi yapmıyoruz. Markanız için dijital dünyada lüks ve unutulmaz bir imparatorluk inşa ediyoruz.",
+                btn: "Danışmanlık",
+                secTitle: "Hizmetlerimiz",
+                c1T: "Premium Tasarım", c1D: "Minimalizm ve lüksün uyumu. Her piksele bir sanat eseri gibi özen gösterilir.",
+                c2T: "Kusursuz Kod", c2D: "Maksimum hız ve üst düzey güvenlik. Sayfanız her türlü yoğunlukta saniyeler içinde açılır.",
+                c3T: "Özel Markalama", c3D: "Sizi pazardaki tüm rakiplerinizden ayıracak benzersiz ve taklit edilemez bir dijital tarz.",
+                foot: "© 2026 AURA PREMIUM DIGITAL AGENCY. TÜM HAKLARI SAKLIDIR.",
+                alertM: "En üst düzey hizmeti seçtiniz. Uzman ekibimiz kısa süre içinde sizinle iletişime geçecektir."
+            }
+        };
+
+        // 2. Tilni o'zgartirish funksiyasi
+        function changeLanguage() {
+            var selectedLang = document.getElementById('langSelect').value;
+            var data = dictionary[selectedLang];
+
+            // Elementlarni yangilash
+            document.getElementById('heroTitle').innerHTML = data.title;
+            document.getElementById('heroDesc').innerHTML = data.desc;
+            document.getElementById('heroBtn').innerHTML = data.btn;
+            document.getElementById('secTitle').innerHTML = data.secTitle.split(" ")[0] + " <span>" + (data.secTitle.split(" ")[1] || "") + "</span>";
+            
+            document.getElementById('c1Title').innerHTML = data.c1T;
+            document.getElementById('c1Desc').innerHTML = data.c1D;
+            document.getElementById('c2Title').innerHTML = data.c2T;
+            document.getElementById('c2Desc').innerHTML = data.c2D;
+            document.getElementById('c3Title').innerHTML = data.c3T;
+            document.getElementById('c3Desc').innerHTML = data.c3D;
+            
+            document.getElementById('footerText').innerHTML = data.foot;
+        }
+
+        // 3. Aktiv bildirishnoma
+        function triggerAlert() {
+            var selectedLang = document.getElementById('langSelect').value;
+            alert(dictionary[selectedLang].alertM);
+        }
+
+        function cardClick(id) {
+            var selectedLang = document.getElementById('langSelect').value;
+            var data = dictionary[selectedLang];
+            var cardName = id === 1 ? data.c1T : (id === 2 ? data.c2T : data.c3T);
+            alert(cardName + " -> " + (selectedLang === 'uz' ? "Batafsil ma'lumot yuklanmoqda..." : "Loading premium details..."));
+        }
+
+        // 4. ADVANCED ANIMATION: Scroll davomida elementlarning silliq paydo bo'lishi (Scroll Reveal)
+        function revealCards() {
+            var cards = document.querySelectorAll('.card');
+            var triggerBottom = window.innerHeight * 0.85; // Ekranning 85% qismiga yetganda ochiladi
+
+            for (var i = 0; i < cards.length; i++) {
+                var cardTop = cards[i].getBoundingClientRect().top;
+
+                if (cardTop < triggerBottom) {
+                    cards[i].classList.add('revealed');
+                }
+            }
+        }
+
+        // Sayt yuklanganda va scroll bo'lganda animatsiyani tekshirish
+        window.addEventListener('scroll', revealCards);
+        window.addEventListener('load', function() {
+            // Sayt ilk bor ochilganda kartochkalarni biroz kechikish bilan ko'rsatish
+            setTimeout(revealCards, 300);
+        });
+ // 5. Sichqoncha harakatiga qarab fonga interaktiv vizual siljish berish
+        window.addEventListener('mousemove', function(e) {
+            var bg = document.querySelector('.glow-bg');
+            var x = e.clientX / window.innerWidth;
+            var y = e.clientY / window.innerHeight;
+            
+            // Oltin nurlarni sichqoncha harakatiga teskari yo'nalishda mayin qimirlatish
+            bg.style.transform = 'translate(' + (x * -20) + 'px, ' + (y * -20) + 'px)';
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA NEXT - Ultra Modern Digital Platform</title>
+    <style>
+        /* YANGI AVLOD NEON-OYNA USLUBIDAGI DIZAYN */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #030712; /* Chuqur kiber kosmos foni */
+            color: #f3f4f6;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+/* Dinamik harakatlanuvchi neon nurlar */
+        .neon-sphere {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(50px);
+            z-index: -1;
+            pointer-events: none;
+        }
+        #sphere1 { top: -10%; left: -10%; animation: floatLight 12s infinite alternate; }
+        #sphere2 { bottom: -10%; right: -10%; animation: floatLight 18s infinite alternate-reverse; }
+
+        @keyframes floatLight {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.2); }
+        }
+
+        /* Shaffof Oyna (Glassmorphism) Navigatsiyasi */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(3, 7, 18, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lang-selector {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .lang-selector:hover {
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Asosiy Banner */
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        /* Matnlarning silliq va qimmat ko'rinishi */
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            background: linear-gradient(to bottom, #ffffff 40%, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #9ca3af;
+            max-width: 650px;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        /* Zamonaviy Neon Tugma */
+        .premium-btn {
+            background: #6366f1;
+            color: #ffffff;
+            border: none;
+            padding: 16px 40px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .premium-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.5);
+            background: #4f46e5;
+        }
+
+        /* Video va Vizual Bo'lim (Rasm-Video O'rnini bosuvchi yuqori texnologik interfeys) */
+        .media-container {
+            width: 84%;
+            margin: 0 auto 100px auto;
+            border-radius: 24px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            position: relative;
+        }
+/* Sayt ichidagi video interfeys */
+        .video-box {
+            width: 100%;
+            height: 450px;
+            background: #090d16;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Video ichidagi harakatlanuvchi to'lqin effektlari */
+        .video-overlay-art {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 60%);
+            animation: rotateVideoBg 20s infinite linear;
+        }
+
+        @keyframes rotateVideoBg {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .play-status-text {
+            z-index: 10;
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: #a855f7;
+            text-transform: uppercase;
+            font-weight: 600;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 10px 24px;
+            border-radius: 30px;
+            background: rgba(168, 85, 247, 0.05);
+        }
+
+        /* Xizmatlar (Yangi Oyna uslubidagi kartochkalar) */
+        .services {
+            padding: 100px 8%;
+            background: rgba(255, 255, 255, 0.01);
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: #6366f1;
+            transform: translateY(-8px);
+        }
+
+        .card-img-placeholder {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #6366f1;
+            font-weight: bold;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #9ca3af;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px;
+            font-size: 13px;
+            color: #4b5563;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="neon-sphere" id="sphere1"></div>
+    <div class="neon-sphere" id="sphere2"></div>
+
+    <!-- Navigatsiya -->
+    <header>
+        <div class="logo">AURA.NEXT</div>
+        <select class="lang-selector" id="langSelect" onchange="changeLanguage()">
+            <option value="uz">O'zbek</option>
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="tr">Türkçe</option>
+        </select>
+    </header>
+
+    <!-- Banner -->
+    <section class="hero">
+        <h1 id="heroTitle">Kelajak Texnologiyalari</h1>
+<p id="heroDesc">Biz sizning g'oyalaringizni yuqori texnologiyali interaktiv raqamli platformaga aylantiramiz. Minimalizm, tezlik va mukammallik.</p>
+        <button class="premium-btn" id="heroBtn" onclick="triggerAlert()">Bog'lanish</button>
+    </section>
+
+    <!-- Interaktiv Video va Rasm Bo'limi -->
+    <div class="media-container">
+        <div class="video-box" onclick="toggleVideo()">
+            <div class="video-overlay-art"></div>
+            <div class="play-status-text" id="videoStatus">✦ LIVE DEMO VIDEO PRESENTATION ✦</div>
+        </div>
+    </div>
+
+    <!-- Xizmatlar -->
+    <section class="services">
+        <div class="grid">
+            <div class="card" onclick="cardClick(1)">
+                <div class="card-img-placeholder">VISUAL DESIGN</div>
+                <h3 id="c1Title">UI/UX Shaffof Dizayn</h3>
+                <p id="c1Desc">Zamonaviy va yengil oyna effektlariga asoslangan, foydalanuvchiga zavq beruvchi interfeyslar.</p>
+            </div>
+            <div class="card" onclick="cardClick(2)">
+                <div class="card-img-placeholder">FAST CODE ENGINE</div>
+                <h3 id="c2Title">Yuqori Tezlikli Kod</h3>
+                <p id="c2Desc">Hech qanday ortiqcha kutubxonalarsiz, eng so'nggi standartlar bo'yicha optimizatsiya qilingan tizim.</p>
+            </div>
+            <div class="card" onclick="cardClick(3)">
+                <div class="card-img-placeholder">GLOBAL CYBER SECURITY</div>
+                <h3 id="c3Title">Kiber Xavfsizlik</h3>
+                <p id="c3Desc">Saytingiz va ma'lumotlaringiz har qanday tashqi hujumlardan eng yuqori darajada himoya qilinadi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footerText">
+        &copy; 2026 AURA NEXT DIGITAL CO. BARCHA HUQUQLAR HIMOAYALANGAN.
+    </footer>
+
+    <!-- INTERAKTIV JAVASCRIPT -->
+    <script>
+        var dictionary = {
+            uz: {
+                title: "Kelajak Texnologiyalari",
+                desc: "Biz sizning g'oyalaringizni yuqori texnologiyali interaktiv raqamli platformaga aylantiramiz. Minimalizm, tezlik va mukammallik.",
+                btn: "Bog'lanish",
+                c1T: "UI/UX Shaffof Dizayn", c1D: "Zamonaviy va yengil oyna effektlariga asoslangan, foydalanuvchiga zavq beruvchi interfeyslar.",
+                c2T: "Yuqori Tezlikli Kod", c2D: "Hech qanday ortiqcha kutubxonalarsiz, eng so'nggi standartlar bo'yicha optimizatsiya qilingan tizim.",
+                c3T: "Kiber Xavfsizlik", c3D: "Saytingiz va ma'lumotlaringiz har qanday tashqi hujumlardan eng yuqori darajada himoya qilinadi.",
+                foot: "© 2026 AURA NEXT DIGITAL CO. BARCHA HUQUQLAR HIMOAYALANGAN.",
+                alertM: "Siz bilan 10 daqiqa ichida bog'lanamiz."
+            },
+            en: {
+                title: "Future Technologies",
+                desc: "We transform your ideas into highly advanced, interactive digital platforms. Experience speed, minimalism, and perfection.",
+                btn: "Connect Now",
+                c1T: "Glassmorphism UI/UX", c1D: "Modern, lightweight glass-based interfaces designed to deeply engage your users.",
+                c2T: "High-Speed Code", c2D: "Optimized completely without heavy libraries to achieve light-speed rendering.",
+                c3T: "Cyber Security", c3D: "Your platform and corporate data are bulletproofed against any modern threat.",
+                foot: "© 2026 AURA NEXT DIGITAL CO. ALL RIGHTS RESERVED.",
+                alertM: "We will contact you within 10 minutes."
+            },
+            ru: {
+                title: "Технологии Будущего",
+                desc: "Мы превращаем ваши идеи в высокотехнологичные интерактивные платформы. Минимализм, скорость и совершенство.",
+                btn: "Связаться",
+ c1T: "Стеклянный UI/UX", c1D: "Современные и легкие интерфейсы с эффектом матового стекла для максимального отклика.",
+                c2T: "Высокоскоростной Код", c2D: "Чистый код без тяжелых библиотек для мгновенной загрузки на любых устройствах.",
+                c3T: "Кибербезопасность", c3D: "Ваш сайт и данные защищены на высшем уровне от любых внешних угроз.",
+                foot: "© 2026 AURA NEXT DIGITAL CO. ВСЕ ПРАВА ЗАЩИЩЕНЫ.",
+                alertM: "Мы свяжемся с вами в течение 10 минут."
+            },
+            de: {
+                title: "Technologien der Zukunft",
+                desc: "Wir verwandeln Ihre Ideen in hochentwickelte interaktive digitale Plattformen. Geschwindigkeit, Minimalismus und Perfektion.",
+                btn: "Kontaktieren",
+                c1T: "Glasmorphismus UI/UX", c1D: "Moderne, leicht verständliche Schnittstellen auf Glasbasis für ein erstklassiges Benutzererlebnis.",
+                c2T: "High-Speed-Code", c2D: "Optimiert ohne schwere Frameworks, um blitzschnelle Ladezeiten zu garantieren.",
+                c3T: "Cyber-Sicherheit", c3D: "Ihre Plattform und Daten sind vor jeglichen externen Bedrohungen optimal geschützt.",
+                foot: "© 2026 AURA NEXT DIGITAL CO. ALLE RECHTE VORBEHALTEN.",
+                alertM: "Wir werden Sie innerhalb von 10 Minuten kontaktieren."
+            },
+            fr: {
+                title: "Technologies du Futur",
+                desc: "Nous transformons vos idées en plateformes numériques interactives hautement avancées. Vitesse, minimalisme et perfection.",
+                btn: "Contacter",
+                c1T: "UI/UX Glassmorphism", c1D: "Des interfaces modernes et légères basées sur l'effet de verre poli pour captiver vos utilisateurs.",
+                c2T: "Code Haute Performance", c2D: "Optimisé sans bibliothèques lourdes pour atteindre une vitesse de chargement instantanée.",
+                c3T: "Cybersécurité Global", c3D: "Votre site et vos données sont protégés au plus haut niveau contre toute menace.",
+                foot: "© 2026 AURA NEXT DIGITAL CO. TOUS DROITS RÉSERVÉS.",
+                alertM: "Nous vous contacterons dans les 10 minutes."
+            },
+            es: {
+                title: "Tecnologías del Futuro",
+                desc: "Transformamos sus ideas en plataformas digitales interactivas de vanguardia. Velocidad, minimalismo y perfección absoluta.",
+                btn: "Contactar",
+                c1T: "UI/UX Glassmorphism", c1D: "Interfaces modernas y livianas basadas en efectos de vidrio esmerilado de última generación.",
+                c2T: "Código de Alta Velocidad", c2D: "Optimizado por completo sin librerías pesadas para cargas ultrarrápidas.",
+                c3T: "Ciberseguridad", c3D: "Su plataforma estará blindada contra cualquier ataque informático contemporáneo.",
+                foot: "© 2026 AURA NEXT DIGITAL CO. TODOS LOS DERECHOS RESERVADOS.",
+                alertM: "Nos pondremos en contacto contigo en 10 minutos."
+            },
+            tr: {
+                title: "Geleceğin Teknolojileri",
+                desc: "Fikirlerinizi son teknoloji interaktif dijital platformlara dönüştürüyoruz. Hız, minimalizm ve kusursuz uyum.",
+                btn: "İletişime Geç",
+                c1T: "Cam Efektli UI/UX", c1D: "Kullanıcılarınızı büyüleyecek, modern mat cam efektlerine sahip estetik arayüzler.",
+                c2T: "Yüksek Hızlı Kod", c2D: "Anında yükleme süreleri elde etmek için ağır kütüphaneler olmadan optimize edilmiş sistem.",
+                c3T: "Siber Güvenlik", c3D: "Siteniz ve kurumsal verileriniz her türlü dış tehdide karşı en üst düzeyde korunur.",
+                foot: "© 2026 AURA NEXT DIGITAL CO. TÜM HAKLARI SAKLIDIR.",
+                alertM: "10 dakika içinde sizinle iletişime geçeceğiz."
+            }
+        };
+
+        function changeLanguage() {
+            var lang = document.getElementById('langSelect').value;
+            var data = dictionary[lang];
+ document.getElementById('heroTitle').innerHTML = data.title;
+            document.getElementById('heroDesc').innerHTML = data.desc;
+            document.getElementById('heroBtn').innerHTML = data.btn;
+            
+            document.getElementById('c1Title').innerHTML = data.c1T;
+            document.getElementById('c1Desc').innerHTML = data.c1D;
+            document.getElementById('c2Title').innerHTML = data.c2T;
+            document.getElementById('c2Desc').innerHTML = data.c2D;
+            document.getElementById('c3Title').innerHTML = data.c3T;
+            document.getElementById('c3Desc').innerHTML = data.c3D;
+            
+            document.getElementById('footerText').innerHTML = data.foot;
+        }
+
+        function triggerAlert() {
+            var lang = document.getElementById('langSelect').value;
+            alert(dictionary[lang].alertM);
+        }
+
+        function cardClick(id) {
+            alert("Liman yuklanmoqda... / Section " + id + " interactive mode active.");
+        }
+
+        // Interaktiv video pleyer simulyatsiyasi
+        var isPlaying = false;
+        function toggleVideo() {
+            var statusText = document.getElementById('videoStatus');
+            isPlaying = !isPlaying;
+            if(isPlaying) {
+                statusText.innerHTML = "▶ VIDEO PLAYING (STREAMING LIVE DEMO...)";
+                statusText.style.color = "#22c55e";
+                statusText.style.borderColor = "#22c55e";
+            } else {
+                statusText.innerHTML = "⏸ VIDEO PAUSED";
+                statusText.style.color = "#6366f1";
+                statusText.style.borderColor = "#6366f1";
+            }
+        }
+
+        // Scroll animatsiyasi (Kartochkalarni ko'rsatish)
+        function reveal() {
+            var cards = document.querySelectorAll('.card');
+            for (var i = 0; i < cards.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = cards[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    cards[i].classList.add('revealed');
+                }
+            }
+        }
+        window.addEventListener('scroll', reveal);
+        setTimeout(reveal, 200);
+    </script>
+</body>
+</html>
